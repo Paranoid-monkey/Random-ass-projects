@@ -3,53 +3,70 @@
 ## Introduction
 
 Random-ass-projects is a collection of experimental and AI-powered projects.
-The projects in this repository may be incomplete, change frequently, or behave
-unexpectedly. They are intended for learning, experimentation, and exploration
-rather than production use.
+The projects here may be incomplete, change frequently, or behave unexpectedly.
+They are meant for learning and experimentation rather than production use.
 
-This repository will grow as new ideas are implemented. Each project should
-include its own setup instructions and documentation.
+This repository will grow as new ideas are built. Each project should live in its
+own directory with its own setup instructions and documentation.
+
+## Projects
+
+| Project | Description | Status |
+| --- | --- | --- |
+| [Homepage](./public/) | A PHP landing page that showcases the projects in this repo | In progress |
+
+<!--
+  To add a project, copy the row below, fill it in, and remove the comment markers.
+
+| Project | Description | Status |
+| --- | --- | --- |
+| [project-name](./project-name/) | A short description of what it does | In progress |
+-->
 
 ## Repository Structure
 
 ```text
-Random-ass-projects/
-├── project-name/
-│   ├── README.md
-│   ├── src/
-│   ├── tests/
-│   └── ...
-└── README.md
+.
+├── public/                  # Public web root and homepage
+│   ├── index.php            # Homepage; edit $projects to add a project card
+│   ├── style.css            # Site styles
+│   └── assets/css/style.css # Copy of the stylesheet
+├── app/                     # Application code (currently empty)
+├── config/                  # Configuration (currently empty)
+└── routes/                  # Route definitions (currently empty)
 ```
 
-## Projects
+## Running the Homepage Locally
 
-Project documentation will be added here as projects are created.
+The homepage is a single PHP file with no dependencies.
 
-| Project | Description | Status |
-| --- | --- | --- |
-| _Coming soon_ | Add a project here | Planned |
+```bash
+php -S localhost:8000 -t public
+```
 
-## Getting Started
+Then open <http://localhost:8000> in your browser.
 
-This repository currently has no single build or runtime configuration. To run
-a project, open its directory and follow the instructions in its README.
+### Adding a Project to the Homepage
 
-General prerequisites vary by project and may include:
+Edit the `$projects` array at the top of `public/index.php`:
 
-- Git
-- A supported programming language and runtime
-- Project-specific API keys or environment variables
+```php
+$projects = [
+    [
+        'name' => 'My Project',
+        'description' => 'What it does in one sentence.',
+        'status' => 'in-progress', // used as a CSS badge class
+        'link' => './my-project/',
+    ],
+];
+```
 
-## Contributing
+## Adding Your Own Project Entry
 
-Contributions and improvements are welcome. Before submitting changes:
-
-1. Create a feature branch.
-2. Keep project-specific files inside a dedicated project directory.
-3. Document setup, usage, and configuration.
-4. Add or update tests where applicable.
-5. Open a pull request describing the change.
+1. Create a directory for the project (for example, `my-project/`).
+2. Add a `README.md` inside it explaining setup and usage.
+3. Add a row to the [Projects](#projects) table above.
+4. If the project has a web UI, add a card to `$projects` in `public/index.php`.
 
 ## Disclaimer
 
