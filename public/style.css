@@ -422,6 +422,122 @@ body {
     color: var(--text-muted);
 }
 
+/* ---------- Converter tool ---------- */
+
+.converter-hero {
+    padding: 90px 0 40px;
+}
+
+.converter-section {
+    padding-top: 24px;
+}
+
+.converter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.converter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.converter-toggle {
+    position: relative;
+    cursor: pointer;
+}
+
+.converter-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.converter-toggle span {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface);
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.converter-toggle input:checked + span {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), #5b3ef0);
+}
+
+.converter-toggle input:focus-visible + span {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.converter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.converter-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.converter-panel textarea {
+    width: 100%;
+    min-height: 320px;
+    padding: 16px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    transition: border-color 0.2s ease;
+}
+
+.converter-panel textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.converter-panel textarea[readonly] {
+    background: var(--bg-alt);
+    color: var(--accent-soft);
+}
+
+.converter-error {
+    padding: 12px 16px;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: var(--radius-sm);
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.08);
+    font-size: 0.9rem;
+}
+
+.converter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 /* ---------- Focus / selection ---------- */
 
 :focus-visible {
@@ -440,6 +556,14 @@ body {
     .about-grid {
         grid-template-columns: 1fr;
         gap: 32px;
+    }
+
+    .converter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .converter-panel textarea {
+        min-height: 200px;
     }
 }
 

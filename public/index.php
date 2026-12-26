@@ -1,6 +1,12 @@
 <?php
 $projects = [
     [
+        'name' => 'CSV / JSON Converter',
+        'description' => 'Paste CSV or JSON and convert between the two formats right in the browser. No data leaves the page.',
+        'status' => 'complete',
+        'link' => 'converter.php',
+    ],
+    [
         'name' => 'Coming Soon',
         'description' => 'The first experiment is still cooking. Check back soon for something weird and wonderful.',
         'status' => 'planned',
